@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả tìm kiếm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Nền và chữ chung */
+        body {
+            background-color: #f8f9fa; /* Trắng nhạt */
+            color: #1d3557; /* Xanh dương đậm */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h2 {
+            color: #f77f00; /* Cam */
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(29, 53, 87, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Bảng kết quả */
+        .table {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th {
+            background-color: #1d3557; /* Xanh dương */
+            color: #f8f9fa;
+            width: 200px;
+        }
+
+        .table td {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .table tr:hover td {
+            background-color: #f1f1f1;
+        }
+
+        /* Thông báo lỗi */
+        .alert-danger {
+            background-color: #e63946; /* Đỏ nổi bật */
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Nút */
+        .btn-secondary {
+            background-color: #1d3557;
+            color: #f8f9fa;
+            border: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #457b9d;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="container mt-4">
+
+<h2>🔍 Kết quả tìm kiếm</h2>
+
+{% if phim %}
+    <table class="table table-bordered">
+        <tr><th>Mã phim</th><td>{{ phim.ma_phim }}</td></tr>
+        <tr><th>Tên phim</th><td>{{ phim.ten_phim }}</td></tr>
+        <tr><th>Mô tả</th><td>{{ phim.mo_ta }}</td></tr>
+        <tr><th>Thời lượng</th><td>{{ phim.thoi_luong }} phút</td></tr>
+        <tr><th>Ngày khởi chiếu</th><td>{{ phim.ngay_khoi_chieu }}</td></tr>
+    </table>
+{% else %}
+    <div class="alert alert-danger">Không tìm thấy phim!</div>
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Quay lại danh sách</a>
+
+</body>
+</html>
